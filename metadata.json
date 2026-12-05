@@ -1,0 +1,6 @@
+{
+  "name": "Metal Detector Pro",
+  "description": "Android magnetic anomaly detector using the phone magnetometer, with expandable audio, USB and Bluetooth integration for compatible external detector hardware. Device-specific telemetry requires verified protocols and hardware testing.",
+  "requestFramePermissions": ["RECORD_AUDIO"],
+  "majorCapabilities": []
+}

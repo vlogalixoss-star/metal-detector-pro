@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Metal Detector Pro</string>
+    <string name="app_subtitle">Magnetic &amp; External Detector Platform</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="nav_home">Home</string>
+    <string name="nav_phone_detect">Phone Scan</string>
+    <string name="nav_external_detect">External</string>
+    <string name="nav_meteorites">Meteorites</string>
+    <string name="nav_history">History</string>
+
+    <string name="screen_onboarding_title">Precision Detection</string>
+    <string name="screen_device_connection">Device Connection</string>
+    <string name="screen_device_profiles">Device Profiles</string>
+    <string name="screen_metal_analysis">Metal Analysis</string>
+    <string name="screen_calibration">Smart Calibration</string>
+    <string name="screen_settings">Settings</string>
+    <string name="screen_auth">Local Account</string>
+    <string name="screen_about">About Platform</string>
+    <string name="screen_privacy">Privacy Policy</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_title_1">Phone Magnetometer Engine</string>
+    <string name="onboard_desc_1">Reads your device 3-axis magnetic sensor in real time (µT) with baseline calibration, noise filtering, and hysteresis.</string>
+    <string name="onboard_title_2">Universal External Connector</string>
+    <string name="onboard_desc_2">Connect compatible metal detectors via USB-C/3.5mm Audio Input, USB Host, or Bluetooth LE/Classic without fabricated protocols.</string>
+    <string name="onboard_title_3">Scientific Honesty First</string>
+    <string name="onboard_desc_3">Phone sensors detect magnetic anomalies only. Non-ferrous target estimation requires verified external detector telemetry.</string>
+    <string name="action_get_started">Launch Platform</string>
+    <string name="action_next">Next</string>
+    <string name="action_skip">Skip</string>
+
+    <!-- Detection Controls & Telemetry -->
+    <string name="action_start">START</string>
+    <string name="action_stop">STOP</string>
+    <string name="action_calibrate">CALIBRATE</string>
+    <string name="action_sensitivity">SENSITIVITY</string>
+    <string name="label_peak">PEAK</string>
+    <string name="label_baseline">BASELINE</string>
+    <string name="label_noise_floor">NOISE</string>
+    <string name="label_snr">SNR</string>
+    <string name="label_status_scanning">DETECTING</string>
+    <string name="label_status_standby">STANDBY</string>
+    <string name="label_status_anomaly">MAGNETIC ANOMALY DETECTED</string>
+    <string name="label_status_calibrating">CALIBRATING BASELINE…</string>
+    <string name="label_magnetometer_unavailable">Magnetometer sensor is unavailable on this device. Switch to External Detector Mode (Audio/USB/Bluetooth).</string>
+    <string name="label_switch_external">Open External Mode</string>
+    <string name="label_magnetic_interference">Magnetic interference detected! Move away from electronics and recalibrate.</string>
+    <string name="label_live_waveform">Magnetic Field Lines [µT]</string>
+    <string name="label_audio_waveform">External Audio Signal [dB / Hz]</string>
+
+    <!-- Metal Analysis -->
+    <string name="metal_unknown">UNKNOWN TARGET</string>
+    <string name="metal_iron">Iron (Ferrous)</string>
+    <string name="metal_steel">Steel (Ferrous)</string>
+    <string name="metal_gold">Gold-Range (Probabilistic)</string>
+    <string name="metal_silver">Silver-Range (Probabilistic)</string>
+    <string name="metal_copper">Copper-Range (Probabilistic)</string>
+    <string name="metal_other">Other Conductive Metal</string>
+    <string name="analysis_phone_limitation">Phone Mode detects magnetic field changes only. Smartphone magnetometers cannot identify gold, silver, copper, or non-ferrous metals.</string>
+    <string name="analysis_external_disclaimer">Probabilistic classification is shown only when external detector telemetry (Target ID, Phase, Conductivity) is present.</string>
+
+    <!-- External Connection & Profiles -->
+    <string name="conn_audio_title">Analog / USB-C Audio Input</string>
+    <string name="conn_usb_title">USB Host Interface</string>
+    <string name="conn_bt_title">Bluetooth Classic &amp; BLE</string>
+    <string name="action_scan">Scan Devices</string>
+    <string name="action_connect">Connect</string>
+    <string name="action_disconnect">Disconnect</string>
+    <string name="action_reconnect">Reconnect</string>
+    <string name="action_add_profile">Add Custom Profile</string>
+    <string name="badge_tested_audio">Audio Adapter Ready</string>
+    <string name="badge_awaiting_hw">Unverified Hardware Protocol</string>
+    <string name="badge_custom">Custom Profile</string>
+    <string name="warning_output_only_jack">Output-only 3.5mm headphone port detected. Use a compatible TRRS/USB audio input adapter.</string>
+
+    <!-- Meteorite Guide -->
+    <string name="meteorite_disclaimer">Important: A smartphone magnetometer CANNOT confirm meteorite identity. It only detects magnetic susceptibility; laboratory testing is required for verification.</string>
+    <string name="meteorite_iron_title">Iron Meteorites</string>
+    <string name="meteorite_stony_title">Stony Meteorites (Chondrites)</string>
+    <string name="meteorite_stony_iron_title">Stony-Iron (Pallasites)</string>
+    <string name="action_add_field_note">Add Field Observation</string>
+    <string name="action_pick_photo">Attach Specimen Photo</string>
+
+    <!-- Settings & Auth -->
+    <string name="setting_sound">Sound Alerts</string>
+    <string name="setting_vibration">Haptic Vibration</string>
+    <string name="setting_volume">Alert Volume</string>
+    <string name="setting_pattern">Alert Pattern</string>
+    <string name="setting_language">Language</string>
+    <string name="setting_ads_consent">Ad Privacy Preferences</string>
+    <string name="setting_rewarded_unlock">Watch Ad to Unlock Extended Spectrum View</string>
+    <string name="auth_local_notice">Local Device Account: Credentials are salted &amp; hashed (PBKDF2-SHA256) and stored strictly on this device. No cloud sync is claimed.</string>
+    <string name="action_login">Sign In</string>
+    <string name="action_register">Create Local Account</string>
+    <string name="action_logout">Sign Out</string>
+    <string name="auth_guest_note">Core detection works fully without signing in.</string>
+
+    <!-- Errors & Empty States -->
+    <string name="empty_history">No detection sessions recorded yet. Start a scan and tap STOP to save telemetry.</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="badge_verified_decoder">Verified device decoder</string>
+</resources>

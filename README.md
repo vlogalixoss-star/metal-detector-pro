@@ -1,0 +1,30 @@
+# Metal Detector Pro
+
+Native Android application built with Kotlin and Jetpack Compose.
+
+## Build with GitHub Actions
+
+1. Push this repository to the `main` branch.
+2. Open **Actions → Android CI & Release Build**.
+3. Download the `metal-detector-pro-debug` artifact to install and test the APK.
+4. To create a signed Play Store APK/AAB, configure these GitHub repository secrets:
+   - `RELEASE_KEYSTORE_BASE64`: Base64-encoded upload keystore.
+   - `STORE_PASSWORD`: keystore password.
+   - `KEY_PASSWORD`: upload-key password.
+   - `KEY_ALIAS`: upload-key alias (optional; defaults to `upload`).
+   - `ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ADMOB_REWARDED_ID`: required production AdMob identifiers for the signed Release job.
+
+Debug builds always use Google's official test ad identifiers. The signed Release job runs only when both upload-signing secrets and all production AdMob identifiers are present. Otherwise CI still builds, lints and tests the Debug APK and clearly skips Release artifacts rather than producing a Play Store package with test ads or an unsigned package.
+
+## Detection limitations
+
+- Phone mode reads the device's actual three-axis magnetometer and detects magnetic-field changes. It cannot identify gold, silver or copper, and it does not measure target distance.
+- External audio mode requires Android to expose a real external audio-input route. A headphone output jack by itself is not an input.
+- USB enumeration and BLE GATT connection do not imply that a detector's proprietary telemetry is readable. Bluetooth Classic offers a standard SPP transport attempt for paired devices, but a model-specific decoder must still be implemented and tested before target data can be interpreted or a device marked compatible.
+- Manufacturer profiles in the app are candidate connection notes and are marked as awaiting physical hardware verification.
+
+## Package
+
+Application ID: `com.metal.detector.pro`
+
+Android namespace remains `com.example` to preserve the existing source and resource package layout.
