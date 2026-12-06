@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Metal Detector Pro</string>
+    <string name="app_subtitle">Plateforme Magnétique &amp; Détecteurs Externes</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_phone_detect">Téléphone</string>
+    <string name="nav_external_detect">Externe</string>
+    <string name="nav_meteorites">Météorites</string>
+    <string name="nav_history">Historique</string>
+
+    <string name="screen_onboarding_title">Détection de Précision</string>
+    <string name="screen_device_connection">Connexion Appareil</string>
+    <string name="screen_device_profiles">Profils d\'Appareils</string>
+    <string name="screen_metal_analysis">Analyse des Métaux</string>
+    <string name="screen_calibration">Calibration Intelligente</string>
+    <string name="screen_settings">Paramètres</string>
+    <string name="screen_auth">Compte Local</string>
+    <string name="screen_about">À Propos</string>
+    <string name="screen_privacy">Confidentialité</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_title_1">Moteur Magnétomètre</string>
+    <string name="onboard_desc_1">Mesure le champ magnétique 3 axes en temps réel (µT) avec calibration de base, filtrage du bruit et hystérésis.</string>
+    <string name="onboard_title_2">Connecteur Universel Externe</string>
+    <string name="onboard_desc_2">Connectez des détecteurs compatibles via entrée Audio USB-C/3,5 mm, USB Host ou Bluetooth sans protocoles fictifs.</string>
+    <string name="onboard_title_3">Rigueur Scientifique</string>
+    <string name="onboard_desc_3">Le capteur du téléphone détecte uniquement les anomalies magnétiques. L\'estimation non ferreuse exige des données externes.</string>
+    <string name="action_get_started">Démarrer</string>
+    <string name="action_next">Suivant</string>
+    <string name="action_skip">Passer</string>
+
+    <!-- Detection Controls & Telemetry -->
+    <string name="action_start">DÉMARRER</string>
+    <string name="action_stop">ARRÊTER</string>
+    <string name="action_calibrate">CALIBRER</string>
+    <string name="action_sensitivity">SENSIBILITÉ</string>
+    <string name="label_peak">PIC</string>
+    <string name="label_baseline">BASE</string>
+    <string name="label_noise_floor">BRUIT</string>
+    <string name="label_snr">SNR</string>
+    <string name="label_status_scanning">DÉTECTION</string>
+    <string name="label_status_standby">EN ATTENTE</string>
+    <string name="label_status_anomaly">ANOMALIE MAGNÉTIQUE DÉTECTÉE</string>
+    <string name="label_status_calibrating">CALIBRATION EN COURS…</string>
+    <string name="label_magnetometer_unavailable">Magnétomètre indisponible sur cet appareil. Passez en mode Détecteur Externe (Audio/USB/Bluetooth).</string>
+    <string name="label_switch_external">Mode Externe</string>
+    <string name="label_magnetic_interference">Interférence magnétique détectée ! Éloignez-vous des appareils électroniques et recalibrez.</string>
+    <string name="label_live_waveform">Lignes de Champ Magnétique [µT]</string>
+    <string name="label_audio_waveform">Signal Audio Externe [dB / Hz]</string>
+
+    <!-- Metal Analysis -->
+    <string name="metal_unknown">CIBLE INCONNUE</string>
+    <string name="metal_iron">Fer (Ferreux)</string>
+    <string name="metal_steel">Acier (Ferreux)</string>
+    <string name="metal_gold">Plage Or (Probabiliste)</string>
+    <string name="metal_silver">Plage Argent (Probabiliste)</string>
+    <string name="metal_copper">Plage Cuivre (Probabiliste)</string>
+    <string name="metal_other">Autre Métal Conducteur</string>
+    <string name="analysis_phone_limitation">Le mode Téléphone détecte uniquement les variations magnétiques et ne peut pas identifier l\'or, l\'argent ou le cuivre.</string>
+    <string name="analysis_external_disclaimer">La classification probabiliste s\'affiche uniquement si le détecteur externe fournit Target ID, Phase ou Conductivité.</string>
+
+    <!-- External Connection & Profiles -->
+    <string name="conn_audio_title">Entrée Audio Analogique / USB-C</string>
+    <string name="conn_usb_title">Interface USB Host</string>
+    <string name="conn_bt_title">Bluetooth Classic &amp; BLE</string>
+    <string name="action_scan">Rechercher</string>
+    <string name="action_connect">Connecter</string>
+    <string name="action_disconnect">Déconnecter</string>
+    <string name="action_reconnect">Reconnecter</string>
+    <string name="action_add_profile">Ajouter un Profil</string>
+    <string name="badge_tested_audio">Adaptateur Audio Prêt</string>
+    <string name="badge_awaiting_hw">Protocole Non Vérifié</string>
+    <string name="badge_custom">Profil Personnalisé</string>
+    <string name="warning_output_only_jack">Port 3,5 mm sortie uniquement détecté. Utilisez un adaptateur d\'entrée TRRS ou USB compatible.</string>
+
+    <!-- Meteorite Guide -->
+    <string name="meteorite_disclaimer">Important : Un smartphone ne peut PAS confirmer une météorite. Il détecte uniquement la réponse magnétique ; une analyse en laboratoire est requise.</string>
+    <string name="meteorite_iron_title">Météorites Ferreuses</string>
+    <string name="meteorite_stony_title">Météorites Pierreuses (Chondrites)</string>
+    <string name="meteorite_stony_iron_title">Sidérolithes (Pallasites)</string>
+    <string name="action_add_field_note">Ajouter une Note</string>
+    <string name="action_pick_photo">Joindre une Photo</string>
+
+    <!-- Settings & Auth -->
+    <string name="setting_sound">Alertes Sonores</string>
+    <string name="setting_vibration">Vibration Haptique</string>
+    <string name="setting_volume">Volume</string>
+    <string name="setting_pattern">Motif d\'Alerte</string>
+    <string name="setting_language">Langue</string>
+    <string name="setting_ads_consent">Préférences Publicitaires</string>
+    <string name="setting_rewarded_unlock">Voir une pub pour débloquer la vue spectrale étendue</string>
+    <string name="auth_local_notice">Compte local uniquement : mots de passe salés et hachés (PBKDF2-SHA256) sur cet appareil, sans synchronisation cloud.</string>
+    <string name="action_login">Se Connecter</string>
+    <string name="action_register">Créer un Compte Local</string>
+    <string name="action_logout">Déconnexion</string>
+    <string name="auth_guest_note">La détection principale fonctionne sans connexion.</string>
+
+    <!-- Errors & Empty States -->
+    <string name="empty_history">Aucune session enregistrée. Lancez un scan et appuyez sur ARRÊTER pour sauvegarder.</string>
+    <string name="action_clear_all">Tout Effacer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="badge_verified_decoder">Décodeur matériel vérifié</string>
+    <string name="label_magnetic_direction">Direction du champ magnétique</string>
+    <string name="label_direction_relative">%1$d° par rapport au téléphone</string>
+    <string name="label_direction_start">Démarrez la détection pour voir la direction</string>
+    <string name="label_direction_disclaimer">Direction de l’axe du capteur uniquement, pas la position d’une cible enfouie.</string>
+    <string name="action_preview_alert">Écouter le son d’alerte sélectionné</string>
+
+</resources>

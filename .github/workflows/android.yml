@@ -1,0 +1,135 @@
+name: Android CI & Release Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  debug-and-tests:
+    name: Verify and build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses >/dev/null
+
+      - name: Install Android 36 platform and build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Verify Gradle Wrapper
+        run: |
+          test -f gradlew
+          test -f gradle/wrapper/gradle-wrapper.jar
+          test -f gradle/wrapper/gradle-wrapper.properties
+          chmod +x gradlew
+          grep -q 'distributionUrl=.*gradle-' gradle/wrapper/gradle-wrapper.properties
+
+      - name: Build, lint, compile and run unit tests (Google test ad IDs)
+        run: |
+          ./gradlew --no-daemon --stacktrace clean :app:compileDebugKotlin :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+
+      - name: Upload Debug APK and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metal-detector-pro-debug
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+
+  signed-release:
+    name: Build signed Release APK and AAB
+    needs: debug-and-tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+      RELEASE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      RELEASE_ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      RELEASE_ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+      RELEASE_ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+      RELEASE_ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses >/dev/null
+
+      - name: Install Android 36 platform and build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Restore upload keystore
+        if: env.RELEASE_KEYSTORE_BASE64 != '' && env.RELEASE_STORE_PASSWORD != '' && env.RELEASE_KEY_PASSWORD != ''
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/metal-detector-upload.jks"
+          test -s "$RUNNER_TEMP/metal-detector-upload.jks"
+
+      - name: Build signed Release APK and AAB
+        if: env.RELEASE_KEYSTORE_BASE64 != '' && env.RELEASE_STORE_PASSWORD != '' && env.RELEASE_KEY_PASSWORD != '' && env.RELEASE_ADMOB_APP_ID != '' && env.RELEASE_ADMOB_BANNER_ID != '' && env.RELEASE_ADMOB_INTERSTITIAL_ID != '' && env.RELEASE_ADMOB_REWARDED_ID != ''
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/metal-detector-upload.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+          ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
+        run: |
+          ./gradlew --no-daemon --stacktrace :app:assembleRelease :app:bundleRelease
+
+      - name: Explain skipped release build
+        if: env.RELEASE_KEYSTORE_BASE64 == '' || env.RELEASE_STORE_PASSWORD == '' || env.RELEASE_KEY_PASSWORD == '' || env.RELEASE_ADMOB_APP_ID == '' || env.RELEASE_ADMOB_BANNER_ID == '' || env.RELEASE_ADMOB_INTERSTITIAL_ID == '' || env.RELEASE_ADMOB_REWARDED_ID == ''
+        run: echo "Release build skipped. Add signing secrets (RELEASE_KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS) and production AdMob secrets (ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID, ADMOB_REWARDED_ID). Debug APK and tests still run with Google's official test ad IDs."
+
+      - name: Upload signed Release APK and AAB
+        if: success() && env.RELEASE_KEYSTORE_BASE64 != '' && env.RELEASE_STORE_PASSWORD != '' && env.RELEASE_KEY_PASSWORD != '' && env.RELEASE_ADMOB_APP_ID != '' && env.RELEASE_ADMOB_BANNER_ID != '' && env.RELEASE_ADMOB_INTERSTITIAL_ID != '' && env.RELEASE_ADMOB_REWARDED_ID != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: metal-detector-pro-release
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">كاشف المعادن الاحترافي</string>
+    <string name="app_subtitle">منصة الكشف المغناطيسي وأجهزة الكشف الخارجية</string>
+
+    <!-- Navigation & Screen Titles -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_phone_detect">مستشعر الهاتف</string>
+    <string name="nav_external_detect">جهاز خارجي</string>
+    <string name="nav_meteorites">النيازك</string>
+    <string name="nav_history">السجل</string>
+
+    <string name="screen_onboarding_title">كشف هندسي دقيق</string>
+    <string name="screen_device_connection">الاتصال بالأجهزة</string>
+    <string name="screen_device_profiles">ملفات تعريف الأجهزة</string>
+    <string name="screen_metal_analysis">تحليل المعادن</string>
+    <string name="screen_calibration">المعايرة الذكية</string>
+    <string name="screen_settings">الإعدادات</string>
+    <string name="screen_auth">الحساب المحلي</string>
+    <string name="screen_about">حول المنصة</string>
+    <string name="screen_privacy">سياسة الخصوصية</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_title_1">محرك المقياس المغناطيسي للهاتف</string>
+    <string name="onboard_desc_1">يقرأ مستشعر المجال المغناطيسي ثلاثي المحاور بالزمن الحقيقي بوحدة µT مع معايرة خط الأساس وتقليل التشويش.</string>
+    <string name="onboard_title_2">الموصل الشامل للأجهزة الخارجية</string>
+    <string name="onboard_desc_2">اتصل بأجهزة كشف المعادن المتوافقة عبر مدخل الصوت أو USB Host أو Bluetooth دون اختلاق بروتوكولات.</string>
+    <string name="onboard_title_3">الأمانة العلمية أولاً</string>
+    <string name="onboard_desc_3">مستشعرات الهاتف ترصد التغيرات المغناطيسية فقط. تصنيف المعادن غير الحديدية يتطلب بيانات موثقة من جهاز خارجي.</string>
+    <string name="action_get_started">بدء الاستخدام</string>
+    <string name="action_next">التالي</string>
+    <string name="action_skip">تخطي</string>
+
+    <!-- Detection Controls & Telemetry -->
+    <string name="action_start">بدء</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="action_calibrate">معايرة</string>
+    <string name="action_sensitivity">الحساسية</string>
+    <string name="label_peak">الذروة</string>
+    <string name="label_baseline">خط الأساس</string>
+    <string name="label_noise_floor">التشويش</string>
+    <string name="label_snr">جودة الإشارة</string>
+    <string name="label_status_scanning">جاري الكشف</string>
+    <string name="label_status_standby">في وضع الاستعداد</string>
+    <string name="label_status_anomaly">تم رصد شذوذ مغناطيسي</string>
+    <string name="label_status_calibrating">جاري معايرة خط الأساس…</string>
+    <string name="label_magnetometer_unavailable">مستشعر المقياس المغناطيسي غير متوفر في هذا الهاتف. انتقل إلى وضع الأجهزة الخارجية (الصوت/USB/Bluetooth).</string>
+    <string name="label_switch_external">فتح وضع الأجهزة الخارجية</string>
+    <string name="label_magnetic_interference">تم رصد تداخل مغناطيسي! ابتعد عن الأجهزة الإلكترونية وأعد المعايرة.</string>
+    <string name="label_live_waveform">خطوط المجال المغناطيسي [µT]</string>
+    <string name="label_audio_waveform">إشارة الصوت الخارجية [dB / Hz]</string>
+
+    <!-- Metal Analysis -->
+    <string name="metal_unknown">هدف غير معروف</string>
+    <string name="metal_iron">حديد (مغناطيسي)</string>
+    <string name="metal_steel">فولاذ (مغناطيسي)</string>
+    <string name="metal_gold">نطاق الذهب (احتمالي)</string>
+    <string name="metal_silver">نطاق الفضة (احتمالي)</string>
+    <string name="metal_copper">نطاق النحاس (احتمالي)</string>
+    <string name="metal_other">معدن موصل آخر</string>
+    <string name="analysis_phone_limitation">وضع الهاتف يرصد التغيرات المغناطيسية فقط ولا يستطيع تحديد الذهب أو الفضة أو النحاس.</string>
+    <string name="analysis_external_disclaimer">يظهر التصنيف الاحتمالي فقط عند توفر بيانات حقيقية من الجهاز الخارجي (Target ID أو الطور أو التوصيلية).</string>
+
+    <!-- External Connection & Profiles -->
+    <string name="conn_audio_title">مدخل الصوت التناظري / USB-C</string>
+    <string name="conn_usb_title">واجهة USB Host</string>
+    <string name="conn_bt_title">Bluetooth الكلاسيكي و BLE</string>
+    <string name="action_scan">بحث عن الأجهزة</string>
+    <string name="action_connect">اتصال</string>
+    <string name="action_disconnect">قطع الاتصال</string>
+    <string name="action_reconnect">إعادة الاتصال</string>
+    <string name="action_add_profile">إضافة ملف تعريف مخصص</string>
+    <string name="badge_tested_audio">يدعم محول الصوت</string>
+    <string name="badge_awaiting_hw">بانتظار اختبار الجهاز الحقيقي</string>
+    <string name="badge_custom">ملف مخصص</string>
+    <string name="warning_output_only_jack">تم رصد منفذ سماعات للإخراج فقط. استخدم محول إدخال صوت TRRS أو USB متوافق.</string>
+
+    <!-- Meteorite Guide -->
+    <string name="meteorite_disclaimer">تنبيه علمي مهم: مستشعر الهاتف لا يستطيع تأكيد هوية النيزك، بل يرصد الاستجابة المغناطيسية فقط؛ الفحص المخبري ضروري للتأكيد.</string>
+    <string name="meteorite_iron_title">النيازك الحديدية</string>
+    <string name="meteorite_stony_title">النيازك الصخرية (الكوندريت)</string>
+    <string name="meteorite_stony_iron_title">النيازك الحديدية الصخرية (البالاسيت)</string>
+    <string name="action_add_field_note">إضافة ملاحظة ميدانية</string>
+    <string name="action_pick_photo">إرفاق صورة العينة</string>
+
+    <!-- Settings & Auth -->
+    <string name="setting_sound">التنبيهات الصوتية</string>
+    <string name="setting_vibration">الاهتزاز</string>
+    <string name="setting_volume">مستوى الصوت</string>
+    <string name="setting_pattern">نمط التنبيه</string>
+    <string name="setting_language">اللغة</string>
+    <string name="setting_ads_consent">تفضيلات خصوصية الإعلانات</string>
+    <string name="setting_rewarded_unlock">مشاهدة إعلان لفتح العرض الطيفي الموسع</string>
+    <string name="auth_local_notice">حساب محلي على الجهاز: يتم تجزئة كلمة المرور بملح عشوائي (PBKDF2-SHA256) وتخزينها محلياً فقط دون مزامنة سحابية.</string>
+    <string name="action_login">تسجيل الدخول</string>
+    <string name="action_register">إنشاء حساب محلي</string>
+    <string name="action_logout">تسجيل الخروج</string>
+    <string name="auth_guest_note">يبقى الكشف الأساسي متاحاً بالكامل دون تسجيل دخول.</string>
+
+    <!-- Errors & Empty States -->
+    <string name="empty_history">لا توجد عمليات كشف مسجلة بعد. ابدأ الفحص ثم اضغط إيقاف لحفظ السجل.</string>
+    <string name="action_clear_all">مسح الكل</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="badge_verified_decoder">محلل جهاز تم التحقق منه</string>
+    <string name="label_magnetic_direction">اتجاه المجال المغناطيسي</string>
+    <string name="label_direction_relative">%1$d° بالنسبة إلى الهاتف</string>
+    <string name="label_direction_start">ابدأ الكشف لعرض الاتجاه</string>
+    <string name="label_direction_disclaimer">اتجاه محور الحساس فقط، وليس موقع المعدن المدفون أو اتجاهه.</string>
+    <string name="action_preview_alert">معاينة صوت التنبيه المحدد</string>
+
+</resources>
